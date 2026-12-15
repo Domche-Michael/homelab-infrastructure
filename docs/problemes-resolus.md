@@ -20,7 +20,7 @@ Chaque incident est décrit selon la méthode : symptôme → diagnostic → sol
 - **Leçon :** automatiser avec un garde-fou : la vitesse remonte automatiquement si la température dépasse un seuil.
 
 ## 4. Conflit de SVI VLAN 1 sur le contrôleur sans-fil 9800-CL
-- **Symptôme :** le trafic des clients sans-fil et celui de la gestion se mélangeaient.
-- **Diagnostic :** conflit avec une interface SVI sur le VLAN 1.
+- **Contexte :** séparer le trafic des clients sans-fil de celui de la gestion.
+- **Problème :** conflit avec une interface SVI sur le VLAN 1.
 - **Solution :** séparation clients / gestion avec des *policy profiles* et des *policy tags*, et conversion en trunk des ports reliés aux points d'accès.
 - **Leçon :** ne jamais utiliser le VLAN 1 pour la production ou la gestion.
