@@ -59,6 +59,12 @@ flowchart TB
 - **Authentification centralisée** : les comptes d'administration des équipements réseau sont validés par RADIUS contre Active Directory.
 - **Supervision centralisée** avec Wazuh, ce qui a permis de retirer un serveur DHCP/DNS Windows redondant.
 
+## Accès distant sécurisé (en conception)
+Objectif : administrer le labo depuis l'extérieur **sans exposer Proxmox ni les équipements sur Internet**.
+- Une VM Debian dédiée héberge **Tailscale** (tunnel chiffré **WireGuard**) et sert de routeur de sous-réseau, dans une zone VPN/DMZ isolée.
+- Après déchiffrement, le trafic repasse par **pfSense**, qui applique des règles restrictives avant d'autoriser l'accès au LAN.
+- Accès limités par les règles **Tailscale Grants** et les politiques du pare-feu : principe du moindre privilège.
+
 ## Problèmes résolus
 Voir [docs/problemes-resolus.md](docs/problemes-resolus.md) : récupération de mot de passe Cisco après un verrouillage AAA, plantage NMI d'une carte GPU, contrôle des ventilateurs du R730, conflit de SVI VLAN 1 sur le contrôleur sans-fil.
 
